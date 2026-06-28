@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arai.co.la | ຊື້ຂາຍອອນລາຍ ສິນຄ້າດີ ລາຄາຖືກ!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Phetsarath:wght@400;700&family=Noto+Serif+Lao:wght@300;400;500;600;700;800&family=Noto+Sans+Lao:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --primary:      #2e7d32;
+      --primary-dark: #1b5e20;
+      --primary-mid:  #388e3c;
+      --primary-light:#43a047;
+      --accent:       #a5d6a7;
+      --accent2:      #c8e6c9;
+      --bg:           #f1f8f2;
+      --bg2:          #e8f5e9;
+      --white:        #ffffff;
+      --border:       #c8e6c9;
+      --text:         #1a2e1a;
+      --text-light:   #4a6b4a;
+      --red:          #c62828;
+      --orange:       #e65100;
+      --gold:         #f9a825;
+      --teal:         #00796b;
+      --card-shadow:  0 2px 10px rgba(46,125,50,0.10);
+      --radius:       10px;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Phetsarath', 'Noto Serif Lao', 'Noto Sans Lao', serif;
+      background: var(--bg); color: var(--text); line-height: 1.65;
+    }
+    a { text-decoration:none; color:inherit; }
+    img { max-width:100%; }
+
+    /* TOP BAR */
+    .topbar { background: var(--primary-dark); color: #a5d6a7; font-size: 12.5px; padding: 5px 0; }
+    .topbar-inner { max-width:1200px; margin:0 auto; padding:0 16px; display:flex; justify-content:space-between; align-items:center; }
+    .topbar a { color:#a5d6a7; transition:color .2s; }
+    .topbar a:hover { color:#fff; }
+    .topbar-links { display:flex; gap:14px; align-items:center; }
+    .topbar-links span { color:#3a6b3a; }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 60%, var(--primary-light) 100%);
+      padding: 10px 0; position:sticky; top:0; z-index:1000;
+      box-shadow: 0 3px 16px rgba(27,94,32,0.30);
+    }
+    .header-inner { max-width:1200px; margin:0 auto; padding:0 16px; display:flex; align-items:center; gap:14px; }
+    .logo { font-family:'Phetsarath',serif; font-size:30px; font-weight:700; color:#fff; white-space:nowrap; flex-shrink:0; text-shadow:0 2px 8px rgba(0,0,0,0.18); }
+    .logo span { color:#00e5ff; text-shadow:0 0 18px rgba(0,229,255,0.5); }
+
+    .search-bar { flex:1; display:flex; background:#fff; border-radius:6px; overflow:hidden; border:2.5px solid #a5d6a7; box-shadow:0 2px 8px rgba(0,0,0,0.08); }
+    .search-bar input { flex:1; border:none; padding:10px 16px; font-size:14px; font-family:'Phetsarath','Noto Serif Lao',serif; outline:none; color:var(--text); }
+    .search-bar select { border:none; border-left:1px solid #c8e6c9; padding:0 10px; font-size:13px; background:#f1f8f2; outline:none; cursor:pointer; color:var(--text); font-family:'Phetsarath','Noto Serif Lao',serif; }
+    .search-btn { background:var(--primary); border:none; padding:0 22px; cursor:pointer; font-size:18px; color:#fff; transition:background .2s; }
+    .search-btn:hover { background:var(--primary-dark); }
+
+    .header-actions { display:flex; gap:2px; flex-shrink:0; }
+    .header-btn { display:flex; flex-direction:column; align-items:center; padding:6px 11px; color:#fff; font-size:11px; gap:2px; border-radius:6px; cursor:pointer; transition:background .2s; position:relative; font-family:'Phetsarath','Noto Serif Lao',serif; }
+    .header-btn:hover { background:rgba(255,255,255,0.18); }
+    .header-btn i { font-size:19px; }
+    .cart-badge { position:absolute; top:2px; right:5px; background:#ffeb3b; color:#1b5e20; border-radius:10px; font-size:10px; font-weight:700; padding:1px 5px; min-width:16px; text-align:center; }
+
+    /* NAV */
+    nav { background:var(--primary-dark); border-top:1px solid rgba(255,255,255,0.08); }
+    .nav-inner { max-width:1200px; margin:0 auto; padding:0 16px; display:flex; overflow-x:auto; }
+    .nav-item { padding:9px 15px; color:#c8e6c9; font-size:13.5px; white-space:nowrap; cursor:pointer; transition:background .2s; display:flex; align-items:center; gap:6px; font-family:'Phetsarath','Noto Serif Lao',serif; }
+    .nav-item:hover { background:rgba(255,255,255,0.13); color:#fff; }
+    .nav-item.hot { color:#ffeb3b; font-weight:700; }
+    .nav-item.hot i { animation:pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.45} }
+
+    /* LAYOUT */
+    .main { max-width:1200px; margin:0 auto; padding:16px; display:flex; gap:16px; }
+
+    /* SIDEBAR */
+    .sidebar { width:205px; flex-shrink:0; }
+    .sidebar-box { background:#fff; border-radius:var(--radius); overflow:hidden; box-shadow:var(--card-shadow); margin-bottom:16px; border:1px solid var(--border); }
+    .sidebar-title { background:linear-gradient(90deg,var(--primary),var(--primary-light)); color:#fff; padding:11px 16px; font-size:14px; font-weight:700; display:flex; align-items:center; gap:8px; font-family:'Phetsarath','Noto Serif Lao',serif; }
+    .cat-item { padding:9px 16px; font-size:13px; border-bottom:1px solid var(--border); cursor:pointer; transition:all .2s; display:flex; align-items:center; gap:9px; color:var(--text); }
+    .cat-item:hover { background:var(--bg2); color:var(--primary); padding-left:22px; }
+    .cat-item:last-child { border-bottom:none; }
+    .cat-item i { width:20px; text-align:center; color:var(--primary); }
+
+    .content { flex:1; min-width:0; }
+
+    /* BANNER */
+    .banner-area { display:flex; gap:12px; margin-bottom:16px; }
+    .banner-slider { flex:1; border-radius:var(--radius); overflow:hidden; position:relative; height:285px; box-shadow:var(--card-shadow); }
+    .slide { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity 0.55s; padding:40px; }
+    .slide.active { opacity:1; }
+    .slide-1 { background:linear-gradient(135deg,#1b5e20,#43a047,#a5d6a7); }
+    .slide-2 { background:linear-gradient(135deg,#004d40,#00796b,#80cbc4); }
+    .slide-3 { background:linear-gradient(135deg,#e65100,#ff8f00,#ffe082); }
+    .slide-4 { background:linear-gradient(135deg,#1a237e,#283593,#7986cb); }
+    .slide-content { text-align:center; color:#fff; }
+    .slide-tag { background:rgba(255,255,255,0.22); border:1px solid rgba(255,255,255,0.45); border-radius:20px; padding:4px 15px; font-size:12.5px; display:inline-block; margin-bottom:12px; font-family:'Phetsarath','Noto Serif Lao',serif; }
+    .slide-title { font-size:34px; font-weight:700; line-height:1.25; margin-bottom:8px; text-shadow:0 2px 8px rgba(0,0,0,0.18); font-family:'Phetsarath','Noto Serif Lao',serif; }
+    .slide-sub { font-size:15px; opacity:.92; margin-bottom:20px; }
+    .slide-btn { background:#fff; color:var(--primary-dark); border:none; padding:10px 30px; border-radius:25px; font-size:14px; font-weight:700; cursor:pointer; transition:transform .2s,box-shadow .2s; font-family:'Phetsarath','Noto Serif Lao',serif; box-shadow:0 2px 10px rgba(0,0,0,0.15); }
+    .slide-btn:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(0,0,0,0.22); }
+    .slider-dots { position:absolute; bottom:14px; left:50%; transform:translateX(-50%); display:flex; gap:6px; }
+    .dot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,0.45); cursor:pointer; transition:all .3s; }
+    .dot.active { background:#fff; width:22px; border-radius:4px; }
+    .banner-mini { width:182px; display:flex; flex-direction:column; gap:12px; }
+    .mini-banner { flex:1; border-radius:var(--radius); display:flex; align-items:center; justify-content:center; padding:16px; cursor:pointer; text-align:center; color:#fff; font-weight:700; font-size:13.5px; transition:transform .2s; box-shadow:var(--card-shadow); font-family:'Phetsarath','Noto Serif Lao',serif; }
+    .mini-banner:hover { transform:scale(1.03); }
+    .mini-1 { background:linear-gradient(135deg,#2e7d32,#66bb6a); }
+    .mini-2 { background:linear-gradient(135deg,#00695c,#26a69a); }
+
+    /* SECTION */
+    .section { background:#fff; border-radius:var(--radius); padding:16px; margin-bottom:16px; box-shadow:var(--card-shadow); border:1px solid var(--border); }
+    .section-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; border-bottom:2.5px solid var(--primary); padding-bottom:11px; }
+    .section-title { display:flex; align-items:center; gap:10px; font-size:18px; font-weight:700; color:var(--primary); font-family:'Phetsarath','Noto Serif Lao',serif; }
+    .section-title i { font-size:20px; }
+    .countdown { display:flex; align-items:center; gap:5px; font-size:13px; color:var(--text-light); }
+    .time-block { background:var(--primary-dark); color:#fff; padding:4px 8px; border-radius:5px; font-size:16px; font-weight:700; min-width:32px; text-align:center; }
+    .see-all { color:var(--primary); font-size:13px; font-weight:600; cursor:pointer; font-family:'Phetsarath','Noto Serif Lao',serif; }
+    .see-all:hover { text-decoration:underline; }
+
+    /* PRODUCT */
+    .product-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+    .product-card { border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; cursor:pointer; transition:transform .2s,box-shadow .2s; position:relative; background:#fff; }
+    .product-card:hover { transform:translateY(-4px); box-shadow:0 10px 28px rgba(46,125,50,0.15); border-color:#a5d6a7; }
+    .product-badge { position:absolute; top:8px; left:8px; background:var(--red); color:#fff; font-size:11px; font-weight:700; padding:3px 7px; border-radius:4px; z-index:1; font-family:'Phetsarath','Noto Serif Lao',serif; }
+    .product-badge.new { background:var(--primary); }
+    .product-badge.hot { background:var(--gold); color:#1a2e1a; }
+    .wishlist-btn { position:absolute; top:8px; right:8px; background:rgba(255,255,255,0.9); border:none; border-radius:50%; width:30px; height:30px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:14px; color:#bbb; transition:all .2s; z-index:1; opacity:0; }
+    .product-card:hover .wishlist-btn { opacity:1; }
+    .wishlist-btn.active { color:var(--red); }
+    .wishlist-btn:hover { color:var(--red); transform:scale(1.12); }
+    .product-img { width:100%; height:155px; background:linear-gradient(135deg,#f1f8f2,#e8f5e9); display:flex; align-items:center; justify-content:center; font-size:52px; }
+    .product-info { padding:10px; }
+    .product-name { font-size:13px; color:var(--text); margin-bottom:6px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.5; font-family:'Phetsarath','Noto Serif Lao',serif; }
+    .product-price { color:var(--red); font-size:15px; font-weight:700; }
+    .product-original { color:#999; font-size:12px; text-decoration:line-through; margin-left:4px; }
+    .product-rating { display:flex; align-items:center; gap:4px; margin-top:4px; font-size:12px; }
+    .stars { color:var(--gold); }
+    .sold { color:var(--text-light); }
+    .progress-bar { height:4px; background:#e8f5e9; border-radius:2px; margin-top:6px; overflow:hidden; }
+    .progress-fill { height:100%; background:linear-gradient(90deg,var(--primary-light),var(--orange)); border-radius:2px; }
+    .shipping-tag { margin-top:4px; font-size:11px; color:var(--primary); font-weight:600; }
+
+    /* CAT GRID */
+    .cat-grid { display:grid; grid-template-columns:repeat(10,1fr); gap:8px; }
+    .cat-icon-item { display:flex; flex-direction:column; align-items:center; gap:6px; cursor:pointer; padding:10px 4px; border-radius:8px; transition:background .2s; }
+    .cat-icon-item:hover { background:var(--bg2); }
+    .cat-icon { width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:23px; }
+    .cat-icon-item span { font-size:11px; color:var(--text); text-align:center; line-height:1.4; font-family:'Phetsarath','Noto Serif Lao',serif; }
+
+    .product-grid-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+
+    /* FOOTER */
+    footer { background:var(--primary-dark); color:#a5d6a7; margin-top:32px; }
+    .footer-top { max-width:1200px; margin:0 auto; padding:40px 16px 24px; display:grid; grid-template-columns:repeat(4,1fr); gap:32px; }
+    .footer-col h4 { color:#c8e6c9; font-size:14px; font-weight:700; margin-bottom:16px; font-family:'Phetsarath','Noto Serif Lao',serif; border-bottom:1px solid rgba(165,214,167,0.2); padding-bottom:8px; }
+    .footer-col a { display:block; font-size:13px; margin-bottom:8px; color:#81c784; transition:color .2s; font-family:'Phetsarath','Noto Serif Lao',serif; }
+    .footer-col a:hover { color:#fff; }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,0.08); text-align:center; padding:14px; font-size:12.5px; color:#4caf50; font-family:'Phetsarath','Noto Serif Lao',serif; }
+    .footer-social { display:flex; gap:10px; margin-top:12px; }
+    .social-btn { width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,0.08); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:background .2s; color:#a5d6a7; }
+    .social-btn:hover { background:var(--primary-light); color:#fff; }
+    .payment-icons { display:flex; gap:7px; flex-wrap:wrap; margin-top:10px; }
+    .pay-icon { background:rgba(255,255,255,0.1); border-radius:4px; padding:4px 9px; font-size:11px; font-weight:700; color:#c8e6c9; }
+
+    .back-top { position:fixed; bottom:28px; right:28px; background:var(--primary); color:#fff; width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 4px 16px rgba(27,94,32,0.35); font-size:18px; transition:transform .2s; z-index:99; }
+    .back-top:hover { transform:translateY(-4px); }
+
+    /* MODAL */
+    .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:2000; display:none; align-items:center; justify-content:center; }
+    .modal-overlay.open { display:flex; }
+    .modal { background:#fff; border-radius:14px; padding:32px; max-width:400px; width:90%; text-align:center; animation:popIn .28s ease; border:2px solid var(--accent); }
+    @keyframes popIn { from{transform:scale(0.8);opacity:0} to{transform:scale(1);opacity:1} }
+    .modal i { font-size:46px; color:var(--primary); margin-bottom:12px; }
+    .modal h3 { font-size:20px; margin-bottom:8px; color:var(--primary-dark); font-family:'Phetsarath','Noto Serif Lao',serif; }
+    .modal p { color:var(--text-light); font-size:14px; margin-bottom:20px; font-family:'Phetsarath','Noto Serif Lao',serif; }
+    .modal-btn { background:var(--primary); color:#fff; border:none; padding:12px 32px; border-radius:7px; font-size:15px; cursor:pointer; font-family:'Phetsarath','Noto Serif Lao',serif; font-weight:700; transition:background .2s; }
+    .modal-btn:hover { background:var(--primary-dark); }
+
+    @media(max-width:900px){ .sidebar{display:none;} .product-grid{grid-template-columns:repeat(3,1fr);} .cat-grid{grid-template-columns:repeat(5,1fr);} .product-grid-4{grid-template-columns:repeat(2,1fr);} .footer-top{grid-template-columns:repeat(2,1fr);} }
+    @media(max-width:600px){ .product-grid{grid-template-columns:repeat(2,1fr);} .cat-grid{grid-template-columns:repeat(4,1fr);} .banner-mini{display:none;} .header-inner{flex-wrap:wrap;} .header-actions .header-btn span{display:none;} }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-links">
+      <a href="#"><i class="fa-solid fa-store fa-xs"></i> ຂາຍໃນ Arai</a>
+      <span>|</span>
+      <a href="#"><i class="fa-solid fa-headset fa-xs"></i> ຊ່ວຍເຫຼືອ</a>
+      <span>|</span>
+      <a href="#"><i class="fa-solid fa-download fa-xs"></i> ດາວໂຫຼດແອັບ</a>
+      <span>|</span>
+      <a href="#"><i class="fa-brands fa-facebook fa-xs"></i></a>
+      <a href="#"><i class="fa-brands fa-instagram fa-xs"></i></a>
+    </div>
+    <div class="topbar-links">
+      <a href="#" onclick="openModal()"><i class="fa-solid fa-right-to-bracket fa-xs"></i> ເຂົ້າສູ່ລະບົບ</a>
+      <span>|</span>
+      <a href="#" onclick="openModal()"><i class="fa-solid fa-user-plus fa-xs"></i> ສະໝັກສະມາຊິກ</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">Arai<span>.co.la</span></a>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="ຄົ້ນຫາສິນຄ້າ ແບຣນ ຫຼື ໝວດໝູ່..." onkeydown="handleSearch(event)" />
+      <select>
+        <option>ທຸກໝວດ</option>
+        <option>ແຟຊັ່ນ</option>
+        <option>ເອເລັກໂທຣນິກ</option>
+        <option>ເຮືອນ</option>
+        <option>ຄວາມງາມ</option>
+      </select>
+      <button class="search-btn" onclick="doSearch()"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </div>
+    <div class="header-actions">
+      <div class="header-btn" onclick="openModal()"><i class="fa-regular fa-bell"></i><span>ແຈ້ງເຕືອນ</span></div>
+      <div class="header-btn" onclick="openModal()"><i class="fa-regular fa-heart"></i><span>ລາຍການໂປດ</span></div>
+      <div class="header-btn" onclick="openModal()" style="position:relative">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="cart-badge" id="cartCount">0</span>
+        <span>ກະຕ່າ</span>
+      </div>
+      <div class="header-btn" onclick="openModal()"><i class="fa-regular fa-user"></i><span>ບັນຊີຂ້ອຍ</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-item hot"><i class="fa-solid fa-fire"></i> Flash Sale</div>
+    <div class="nav-item"><i class="fa-solid fa-tag"></i> ໂປຣໂມຊັ່ນ</div>
+    <div class="nav-item"><i class="fa-solid fa-star"></i> AraiMall</div>
+    <div class="nav-item"><i class="fa-solid fa-mobile"></i> ໂທລະສັບ</div>
+    <div class="nav-item"><i class="fa-solid fa-laptop"></i> ຄອມພິວເຕີ</div>
+    <div class="nav-item"><i class="fa-solid fa-shirt"></i> ແຟຊັ່ນ</div>
+    <div class="nav-item"><i class="fa-solid fa-couch"></i> ເຟີນິເຈີ</div>
+    <div class="nav-item"><i class="fa-solid fa-heart-pulse"></i> ສຸຂະພາບ</div>
+    <div class="nav-item"><i class="fa-solid fa-baby"></i> ເດັກນ້ອຍ</div>
+    <div class="nav-item"><i class="fa-solid fa-car"></i> ຍານພາຫະນະ</div>
+    <div class="nav-item"><i class="fa-solid fa-futbol"></i> ກິລາ</div>
+    <div class="nav-item"><i class="fa-solid fa-utensils"></i> ອາຫານ</div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+  <aside class="sidebar">
+    <div class="sidebar-box">
+      <div class="sidebar-title"><i class="fa-solid fa-list"></i> ໝວດໝູ່ສິນຄ້າ</div>
+      <div class="cat-item"><i class="fa-solid fa-mobile-screen"></i>ໂທລະສັບ ແລະ ແທັບເລັດ</div>
+      <div class="cat-item"><i class="fa-solid fa-laptop"></i>ຄອມພິວເຕີ</div>
+      <div class="cat-item"><i class="fa-solid fa-tv"></i>ເຄື່ອງໃຊ້ໄຟຟ້າ</div>
+      <div class="cat-item"><i class="fa-solid fa-shirt"></i>ເສື້ອຜ້າແຟຊັ່ນ</div>
+      <div class="cat-item"><i class="fa-solid fa-shoe-prints"></i>ເກີບ</div>
+      <div class="cat-item"><i class="fa-solid fa-bag-shopping"></i>ກະເປົ໋າ</div>
+      <div class="cat-item"><i class="fa-solid fa-spray-can-sparkles"></i>ຄວາມງາມ</div>
+      <div class="cat-item"><i class="fa-solid fa-couch"></i>ເຮືອນ ແລະ ສວນ</div>
+      <div class="cat-item"><i class="fa-solid fa-dumbbell"></i>ກິລາ</div>
+      <div class="cat-item"><i class="fa-solid fa-baby"></i>ເດັກ ແລະ ຂອງຫຼິ້ນ</div>
+      <div class="cat-item"><i class="fa-solid fa-paw"></i>ສັດລ້ຽງ</div>
+      <div class="cat-item"><i class="fa-solid fa-car"></i>ຍານພາຫະນະ</div>
+    </div>
+    <div class="sidebar-box">
+      <div class="sidebar-title"><i class="fa-solid fa-sliders"></i> ຕົວກອງ</div>
+      <div style="padding:12px 16px; font-size:13px;">
+        <div style="margin-bottom:9px; font-weight:700; color:var(--primary);">ຊ່ວງລາຄາ (ກີບ)</div>
+        <div style="display:flex; gap:7px; margin-bottom:10px;">
+          <input type="number" placeholder="ຕ່ຳສຸດ" style="width:100%; border:1px solid var(--border); border-radius:5px; padding:6px; font-size:12px; font-family:'Phetsarath','Noto Serif Lao',serif;"/>
+          <input type="number" placeholder="ສູງສຸດ" style="width:100%; border:1px solid var(--border); border-radius:5px; padding:6px; font-size:12px; font-family:'Phetsarath','Noto Serif Lao',serif;"/>
+        </div>
+        <div style="margin-bottom:8px; font-weight:700; color:var(--primary);">ການຈັດສົ່ງ</div>
+        <label style="display:flex; align-items:center; gap:6px; cursor:pointer; margin-bottom:6px;"><input type="checkbox"> ສົ່ງຟຣີ</label>
+        <label style="display:flex; align-items:center; gap:6px; cursor:pointer; margin-bottom:6px;"><input type="checkbox"> ສົ່ງດ່ວນ</label>
+        <div style="margin-top:10px; margin-bottom:8px; font-weight:700; color:var(--primary);">ຄະແນນ</div>
+        <label style="display:flex; align-items:center; gap:6px; cursor:pointer; margin-bottom:4px;"><input type="radio" name="rating"> ⭐⭐⭐⭐⭐</label>
+        <label style="display:flex; align-items:center; gap:6px; cursor:pointer; margin-bottom:4px;"><input type="radio" name="rating"> ⭐⭐⭐⭐ ຂຶ້ນໄປ</label>
+        <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="radio" name="rating"> ⭐⭐⭐ ຂຶ້ນໄປ</label>
+      </div>
+    </div>
+  </aside>
+
+  <div class="content">
+    <!-- BANNER -->
+    <div class="banner-area">
+      <div class="banner-slider">
+        <div class="slide slide-1 active">
+          <div class="slide-content">
+            <div class="slide-tag">🔥 Flash Sale ມື້ນີ້ເທົ່ານັ້ນ</div>
+            <div class="slide-title">ຫຼຸດສູງສຸດ<br>90%!</div>
+            <div class="slide-sub">ສິນຄ້າທຸກໝວດໝູ່ ລາຄາພິເສດ</div>
+            <button class="slide-btn" onclick="openModal()">ຊື້ດຽວນີ້</button>
+          </div>
+        </div>
+        <div class="slide slide-2">
+          <div class="slide-content">
+            <div class="slide-tag">📱 ສິນຄ້າໃໝ່ມາຮອດ</div>
+            <div class="slide-title">ໂທລະສັບ<br>ຮຸ່ນໃໝ່!</div>
+            <div class="slide-sub">ລາຄາພິເສດສະເພາະ Arai</div>
+            <button class="slide-btn" style="color:var(--teal);" onclick="openModal()">ເບິ່ງສິນຄ້າ</button>
+          </div>
+        </div>
+        <div class="slide slide-3">
+          <div class="slide-content">
+            <div class="slide-tag">🚀 ສົ່ງຟຣີທົ່ວລາວ</div>
+            <div class="slide-title">ຊື້ໄດ້<br>ທຸກທີ່!</div>
+            <div class="slide-sub">ສົ່ງດ່ວນຮອດເຮືອນ 24 ຊົ່ວໂມງ</div>
+            <button class="slide-btn" style="color:var(--orange);" onclick="openModal()">ສົ່ງຟຣີເລີຍ</button>
+          </div>
+        </div>
+        <div class="slide slide-4">
+          <div class="slide-content">
+            <div class="slide-tag">💄 Beauty Week</div>
+            <div class="slide-title">ງາມໄດ້<br>ລາຄາໂປຣ!</div>
+            <div class="slide-sub">ເຄື່ອງສຳອາງແບຣນດັງ</div>
+            <button class="slide-btn" style="color:#1a237e;" onclick="openModal()">ເບິ່ງໂປຣໂມຊັ່ນ</button>
+          </div>
+        </div>
+        <div class="slider-dots">
+          <div class="dot active" onclick="goSlide(0)"></div>
+          <div class="dot" onclick="goSlide(1)"></div>
+          <div class="dot" onclick="goSlide(2)"></div>
+          <div class="dot" onclick="goSlide(3)"></div>
+        </div>
+      </div>
+      <div class="banner-mini">
+        <div class="mini-banner mini-1" onclick="openModal()">
+          <div><div style="font-size:28px;margin-bottom:4px;">👑</div><div>AraiMall</div><div style="font-size:11px;font-weight:400;opacity:0.9;">ສິນຄ້າແທ້ 100%</div></div>
+        </div>
+        <div class="mini-banner mini-2" onclick="openModal()">
+          <div><div style="font-size:28px;margin-bottom:4px;">🎁</div><div>ໂວເຊີ</div><div style="font-size:11px;font-weight:400;opacity:0.9;">ຮັບຄູປອງຟຣີ</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title"><i class="fa-solid fa-grip"></i> ໝວດໝູ່ທັງໝົດ</div>
+        <span class="see-all" onclick="openModal()">ເບິ່ງທັງໝົດ <i class="fa-solid fa-chevron-right"></i></span>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-icon-item"><div class="cat-icon" style="background:#e8f5e9;"><span>📱</span></div><span>ໂທລະສັບ</span></div>
+        <div class="cat-icon-item"><div class="cat-icon" style="background:#e0f2f1;"><span>💻</span></div><span>ຄອມພິວເຕີ</span></div>
+        <div class="cat-icon-item"><div class="cat-icon" style="background:#fce4ec;"><span>👗</span></div><span>ແຟຊັ່ນ</span></div>
+        <div class="cat-icon-item"><div class="cat-icon" style="background:#f3e5f5;"><span>💄</span></div><span>ຄວາມງາມ</span></div>
+        <div class="cat-icon-item"><div class="cat-icon" style="background:#e8f5e9;"><span>🏠</span></div><span>ເຮືອນ ແລະ ສວນ</span></div>
+        <div class="cat-icon-item"><div class="cat-icon" style="background:#fff8e1;"><span>🍳</span></div><span>ເຄື່ອງຄົວ</span></div>
+        <div class="cat-icon-item"><div class="cat-icon" style="background:#e0f7fa;"><span>⚽</span></div><span>ກິລາ</span></div>
+        <div class="cat-icon-item"><div class="cat-icon" style="background:#fbe9e7;"><span>🧸</span></div><span>ຂອງຫຼິ້ນ</span></div>
+        <div class="cat-icon-item"><div class="cat-icon" style="background:#e8eaf6;"><span>📚</span></div><span>ໜັງສື</span></div>
+        <div class="cat-icon-item"><div class="cat-icon" style="background:#f1f8f2;border:1px solid var(--border);"><span>🔧</span></div><span>ເຄື່ອງມື</span></div>
+      </div>
+    </div>
+
+    <!-- FLASH SALE -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">
+          <i class="fa-solid fa-bolt" style="color:var(--red);"></i> Flash Sale
+          <div class="countdown">ສິ້ນສຸດໃນ
+            <div class="time-block" id="hours">05</div>:
+            <div class="time-block" id="minutes">23</div>:
+            <div class="time-block" id="seconds">47</div>
+          </div>
+        </div>
+        <span class="see-all" onclick="openModal()">ເບິ່ງທັງໝົດ <i class="fa-solid fa-chevron-right"></i></span>
+      </div>
+      <div class="product-grid" id="flashSaleGrid"></div>
+    </div>
+
+    <!-- RECOMMENDED -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title"><i class="fa-solid fa-thumbs-up"></i> ແນະນຳສຳລັບທ່ານ</div>
+        <span class="see-all" onclick="openModal()">ເບິ່ງທັງໝົດ <i class="fa-solid fa-chevron-right"></i></span>
+      </div>
+      <div class="product-grid-4" id="recommendGrid"></div>
+    </div>
+
+    <!-- NEW ARRIVALS -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title"><i class="fa-solid fa-sparkles"></i> ສິນຄ້າໃໝ່ມາຮອດ</div>
+        <span class="see-all" onclick="openModal()">ເບິ່ງທັງໝົດ <i class="fa-solid fa-chevron-right"></i></span>
+      </div>
+      <div class="product-grid-4" id="newGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-col">
+      <h4>ກ່ຽວກັບ Arai.co.la</h4>
+      <a href="#">ກ່ຽວກັບເຮົາ</a>
+      <a href="#">ຮ່ວມງານກັບເຮົາ</a>
+      <a href="#">ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ</a>
+      <a href="#">ເງື່ອນໄຂການໃຫ້ບໍລິການ</a>
+      <a href="#">ກົດລະບຽບ Flash Sale</a>
+      <div class="footer-social">
+        <div class="social-btn"><i class="fa-brands fa-facebook"></i></div>
+        <div class="social-btn"><i class="fa-brands fa-instagram"></i></div>
+        <div class="social-btn"><i class="fa-brands fa-tiktok"></i></div>
+        <div class="social-btn"><i class="fa-brands fa-youtube"></i></div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>ບໍລິການລູກຄ້າ</h4>
+      <a href="#">ສູນຊ່ວຍເຫຼືອ</a>
+      <a href="#">ຄຳສັ່ງຊື້ ແລະ ການຊຳລະ</a>
+      <a href="#">ການຈັດສົ່ງ</a>
+      <a href="#">ຄືນສິນຄ້າ ແລະ ຄືນເງິນ</a>
+      <a href="#">ຕິດຕໍ່ເຮົາ</a>
+      <a href="#">LiveChat</a>
+    </div>
+    <div class="footer-col">
+      <h4>ຊ່ອງທາງການຊຳລະ</h4>
+      <div class="payment-icons">
+        <div class="pay-icon">VISA</div><div class="pay-icon">MC</div>
+        <div class="pay-icon">QR</div><div class="pay-icon">BCEL</div>
+        <div class="pay-icon">ເງິນສົດ</div><div class="pay-icon">ທະນາຄານ</div>
+      </div>
+      <h4 style="margin-top:20px;">ຈັດສົ່ງໂດຍ</h4>
+      <div class="payment-icons">
+        <div class="pay-icon">LEX</div><div class="pay-icon">Kerry</div>
+        <div class="pay-icon">Flash</div><div class="pay-icon">ໄປສະນີ</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>ດາວໂຫຼດແອັບ</h4>
+      <div style="background:rgba(255,255,255,0.08);border-radius:8px;padding:16px;text-align:center;margin-bottom:12px;border:1px solid rgba(165,214,167,0.2);">
+        <div style="font-size:46px;margin-bottom:8px;">📱</div>
+        <div style="font-size:13px;margin-bottom:5px;color:#c8e6c9;">ສະແກນ QR ໂຄດ</div>
+        <div style="font-size:11px;color:#81c784;">ເພື່ອດາວໂຫຼດແອັບ Arai</div>
+      </div>
+      <a href="#" style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.09);padding:8px 12px;border-radius:6px;margin-bottom:8px;color:#c8e6c9;font-family:'Phetsarath','Noto Serif Lao',serif;">
+        <i class="fa-brands fa-apple fa-lg"></i>
+        <div><div style="font-size:10px;">ດາວໂຫຼດໃນ</div><div style="font-weight:700;">App Store</div></div>
+      </a>
+      <a href="#" style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.09);padding:8px 12px;border-radius:6px;color:#c8e6c9;font-family:'Phetsarath','Noto Serif Lao',serif;">
+        <i class="fa-brands fa-google-play fa-lg"></i>
+        <div><div style="font-size:10px;">ດາວໂຫຼດໃນ</div><div style="font-weight:700;">Google Play</div></div>
+      </a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2024 Arai.co.la – ຊື້ຂາຍອອນລາຍ ສິນຄ້າດີ ລາຄາຖືກ ສົ່ງຮອດເຮືອນ | Powered by Arai Commerce ສປປ ລາວ
+  </div>
+</footer>
+
+<div class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fa-solid fa-chevron-up"></i></div>
+
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal">
+    <i class="fa-solid fa-circle-check"></i>
+    <h3 id="modalTitle">ເພີ່ມໃສ່ກະຕ່າແລ້ວ!</h3>
+    <p id="modalMsg">ສິນຄ້າຖືກເພີ່ມເຂົ້າກະຕ່າຂອງທ່ານແລ້ວ</p>
+    <button class="modal-btn" onclick="closeModalBtn()">ຕົກລົງ</button>
+  </div>
+</div>
+
+<script>
+const products = [
+  {emoji:'📱',name:'iPhone 15 Pro Max 256GB ສີດຳ ປະກັນສູນ',price:3990000,original:4590000,rating:4.9,sold:2341,discount:13,badge:'hot',ship:true},
+  {emoji:'💻',name:'MacBook Air M3 13" RAM 16GB SSD 256GB',price:3490000,original:4290000,rating:4.8,sold:987,discount:19,badge:'',ship:true},
+  {emoji:'🎧',name:'AirPods Pro Gen 2 USB-C ພ້ອມສົ່ງ',price:749000,original:990000,rating:4.7,sold:5621,discount:24,badge:'sale',ship:true},
+  {emoji:'⌚',name:'Apple Watch Series 9 GPS 45mm',price:1490000,original:1790000,rating:4.6,sold:1203,discount:17,badge:'',ship:false},
+  {emoji:'🖥️',name:'Samsung 27" 4K IPS 144Hz Gaming Monitor',price:899000,original:1290000,rating:4.5,sold:432,discount:30,badge:'sale',ship:true},
+  {emoji:'👗',name:'ຊຸດເດຣສແຟຊັ່ນເກົາຫຼີ ຜ້າຊາຕິນ ສວຍ',price:29900,original:59900,rating:4.3,sold:8721,discount:50,badge:'',ship:true},
+  {emoji:'👟',name:'Nike Air Max 270 ເກີບແລ່ນ ຂອງແທ້ 100%',price:329000,original:450000,rating:4.7,sold:2134,discount:27,badge:'hot',ship:true},
+  {emoji:'👜',name:'ກະເປົ໋າໜັງ PU ຜູ້ຍິງ ສາຍສະພາຍ ແຟຊັ່ນ',price:49000,original:99000,rating:4.1,sold:3240,discount:51,badge:'',ship:false},
+  {emoji:'💄',name:'Maybelline Fit Me ແປ້ງຜົງ 24H',price:19900,original:35000,rating:4.4,sold:11230,discount:43,badge:'new',ship:true},
+  {emoji:'🌸',name:'ເຊັດສະກິນແຄຣ Cetaphil ລ້າງໜ້າ + ມອຍ',price:64900,original:89900,rating:4.6,sold:4512,discount:28,badge:'',ship:true},
+];
+const recommended = [
+  {emoji:'🏋️',name:'ດຳເບລປັບນໍ້າໜັກ 5-25KG ເຊັດ 2 ອັນ',price:129000,original:249000,rating:4.5,sold:892,discount:48,badge:'',ship:true},
+  {emoji:'🧴',name:'ໂລຊັ່ນ Vaseline Radiant X 400ML',price:12900,original:19900,rating:4.3,sold:15200,discount:35,badge:'hot',ship:true},
+  {emoji:'🪴',name:'ຕົ້ນໄມ້ມົງຄົນ ພ້ອມກະຖາງ ງາມ',price:8900,original:15000,rating:4.2,sold:2300,discount:41,badge:'new',ship:false},
+  {emoji:'📷',name:'Sony A7IV ກ້ອງ Mirrorless Body Only',price:7800000,original:8900000,rating:4.9,sold:123,discount:12,badge:'',ship:true},
+];
+const newArrivals = [
+  {emoji:'🎮',name:'PS5 Slim + God of War Ragnarok Bundle Set',price:1999000,original:2300000,rating:4.8,sold:456,discount:13,badge:'new',ship:true},
+  {emoji:'🤖',name:'ຫຸ່ນຍົນດູດຝຸ່ນ Robot Vacuum Auto-Empty',price:899000,original:1290000,rating:4.6,sold:789,discount:30,badge:'new',ship:true},
+  {emoji:'☕',name:'ເຄື່ອງຊົງກາເຟ Nespresso Vertuo Pop',price:349000,original:459000,rating:4.5,sold:234,discount:24,badge:'new',ship:false},
+  {emoji:'🎒',name:'ກະເປົ໋າເປ້ Samsonite 17" ກັນນ້ຳ ທົນ',price:249000,original:399000,rating:4.4,sold:567,discount:38,badge:'new',ship:true},
+];
+
+let cartCount=0;
+function fmtPrice(n){return n.toLocaleString()+' ₭';}
+
+function createCard(p){
+  const prog=Math.min(95,Math.floor(Math.random()*60)+35);
+  return `<div class="product-card" onclick="addToCart('${p.name.replace(/'/g,"\\'")}')">
+    ${p.badge?`<div class="product-badge ${p.badge==='new'?'new':p.badge==='hot'?'hot':''}">${p.badge==='sale'?`-${p.discount}%`:p.badge==='new'?'ໃໝ່':'🔥HOT'}</div>`:`<div class="product-badge">-${p.discount}%</div>`}
+    <button class="wishlist-btn" onclick="event.stopPropagation();this.classList.toggle('active')"><i class="fa-heart ${Math.random()>.7?'fa-solid':'fa-regular'}"></i></button>
+    <div class="product-img">${p.emoji}</div>
+    <div class="product-info">
+      <div class="product-name">${p.name}</div>
+      <div><span class="product-price">${fmtPrice(p.price)}</span><span class="product-original">${fmtPrice(p.original)}</span></div>
+      <div class="product-rating"><span class="stars">${'★'.repeat(Math.floor(p.rating))}${'☆'.repeat(5-Math.floor(p.rating))}</span><span class="sold">${p.rating} | ຂາຍແລ້ວ ${p.sold.toLocaleString()}</span></div>
+      ${p.ship?'<div class="shipping-tag"><i class="fa-solid fa-truck fa-xs"></i> ສົ່ງຟຣີ</div>':''}
+      <div class="progress-bar"><div class="progress-fill" style="width:${prog}%"></div></div>
+      <div style="font-size:11px;color:var(--text-light);margin-top:2px;">ເຫຼືອ ${100-prog}%</div>
+    </div>
+  </div>`;
+}
+
+function render(){
+  document.getElementById('flashSaleGrid').innerHTML=products.map(createCard).join('');
+  document.getElementById('recommendGrid').innerHTML=recommended.map(createCard).join('');
+  document.getElementById('newGrid').innerHTML=newArrivals.map(createCard).join('');
+}
+render();
+
+function addToCart(name){
+  cartCount++;
+  document.getElementById('cartCount').textContent=cartCount;
+  document.getElementById('modalTitle').textContent='ເພີ່ມໃສ່ກະຕ່າແລ້ວ! 🛒';
+  document.getElementById('modalMsg').textContent=`"${name.substring(0,28)}..." ຖືກເພີ່ມເຂົ້າກະຕ່າຂອງທ່ານແລ້ວ`;
+  document.getElementById('modal').classList.add('open');
+}
+function openModal(){
+  document.getElementById('modalTitle').textContent='ຍິນດີຕ້ອນຮັບສູ່ Arai.co.la! 🇱🇦';
+  document.getElementById('modalMsg').textContent='ກະລຸນາເຂົ້າສູ່ລະບົບ ຫຼື ສະໝັກສະມາຊິກ ເພື່ອໃຊ້ງານຟີເຈີນີ້';
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(e){if(e.target.id==='modal')closeModalBtn();}
+function closeModalBtn(){document.getElementById('modal').classList.remove('open');}
+
+let curSlide=0;
+const slides=document.querySelectorAll('.slide');
+const dots=document.querySelectorAll('.dot');
+function goSlide(n){
+  slides[curSlide].classList.remove('active');dots[curSlide].classList.remove('active');
+  curSlide=n;slides[curSlide].classList.add('active');dots[curSlide].classList.add('active');
+}
+setInterval(()=>goSlide((curSlide+1)%slides.length),4200);
+
+function updateCountdown(){
+  const now=new Date(),end=new Date(now);end.setHours(23,59,59,0);
+  const d=end-now;
+  document.getElementById('hours').textContent=String(Math.floor(d/3600000)).padStart(2,'0');
+  document.getElementById('minutes').textContent=String(Math.floor((d%3600000)/60000)).padStart(2,'0');
+  document.getElementById('seconds').textContent=String(Math.floor((d%60000)/1000)).padStart(2,'0');
+}
+setInterval(updateCountdown,1000);updateCountdown();
+
+function doSearch(){
+  const q=document.getElementById('searchInput').value.trim();
+  if(q){document.getElementById('modalTitle').textContent=`🔍 ຄົ້ນຫາ: "${q}"`;document.getElementById('modalMsg').textContent='ລະບົບຄົ້ນຫາກຳລັງພັດທະນາ — ສິນຄ້າທັງໝົດສະແດງຢູ່ດ້ານລຸ່ມແລ້ວ';document.getElementById('modal').classList.add('open');}
+}
+function handleSearch(e){if(e.key==='Enter')doSearch();}
+</script>
+</body>
+</html>
